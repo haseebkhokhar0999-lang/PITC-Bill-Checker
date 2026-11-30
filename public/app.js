@@ -173,13 +173,13 @@ const TRANSLATIONS = {
 
     // How It Works
     howMainTitle: "How It Works",
-    howSubTitle: "Checking your electricity bill is simple and takes less than a minute.",
+    howSubTitle: "Check your bill on the official PITC website in 3 easy steps.",
     step1Title: "Pick Your Company",
-    step1Desc: "Click your DISCO card/chip (LESCO, MEPCO, FESCO, etc.).",
-    step2Title: "Type Your Reference Number",
-    step2Desc: "On that DISCO's own page, enter your 14-digit reference number.",
-    step3Title: "See and Print Your Bill",
-    step3Desc: "View your bill details.",
+    step1Desc: "Click your electricity company (MEPCO, LESCO, FESCO, etc.) or gas, phone, or water card.",
+    step2Title: "Enter Number &amp; Click Check",
+    step2Desc: "Type your 14-digit reference number and click Check Bill. It opens bill.pitc.com.pk in a new tab.",
+    step3Title: "Solve CAPTCHA &amp; Print on PITC",
+    step3Desc: "Solve the quick CAPTCHA on bill.pitc.com.pk to see your original bill. You can print or Save as PDF right there.",
     step4Title: "Print Original Bill (اصل بل کا پرنٹ)",
     step4Desc: "Print Original Bill (اصل بل کا پرنٹ).",
 
@@ -244,13 +244,13 @@ const TRANSLATIONS = {
 
     // How It Works
     howMainTitle: "یہ کیسے کام کرتا ہے",
-    howSubTitle: "اپنا بجلی کا بل چیک کرنا انتہائی آسان ہے اور ایک منٹ سے بھی کم وقت لگتا ہے۔",
-    step1Title: "اپنی کمپنی کے کارڈ/چپ پر کلک کریں",
-    step1Desc: "اپنی کمپنی کے کارڈ یا چپ پر کلک کریں (LESCO، MEPCO، FESCO وغیرہ)۔",
-    step2Title: "ریفرنس نمبر درج کریں",
-    step2Desc: "اس کمپنی کے اپنے صفحے پر اپنا 14 ہندسوں کا ریفرنس نمبر درج کریں۔",
-    step3Title: "بل کی تفصیلات دیکھیں",
-    step3Desc: "اپنے بجلی بل کی مکمل تفصیلات دیکھیں۔",
+    howSubTitle: "3 آسان مراحل میں سرکاری PITC ویب سائٹ پر اپنا بل چیک کریں۔",
+    step1Title: "اپنی کمپنی منتخب کریں",
+    step1Desc: "اپنی بجلی کمپنی (MEPCO، LESCO، FESCO وغیرہ) یا گیس، فون یا پانی کے کارڈ پر کلک کریں۔",
+    step2Title: "نمبر درج کریں اور چیک پر کلک کریں",
+    step2Desc: "اپنا 14 ہندسوں کا ریفرنس نمبر لکھیں اور چیک بل پر کلک کریں۔ یہ نئے ٹیب میں bill.pitc.com.pk کھولے گا۔",
+    step3Title: "PITC پر کیپچا حل کریں اور پرنٹ کریں",
+    step3Desc: "اپنا اصل بل دیکھنے کے لیے bill.pitc.com.pk پر کیپچا حل کریں۔ آپ وہیں سے بل پرنٹ یا PDF محفوظ کر سکتے ہیں۔",
     step4Title: "Print Original Bill (اصل بل کا پرنٹ)",
     step4Desc: "Print Original Bill (اصل بل کا پرنٹ)۔",
 
