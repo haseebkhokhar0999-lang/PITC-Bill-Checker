@@ -303,6 +303,10 @@ app.get("/new-connection", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "new-connection.html"));
 });
 
+app.get("/bill-not-found", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "bill-not-found.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
