@@ -307,6 +307,10 @@ app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
 
+app.get("/tools/monthly-usage-estimator", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "tools", "monthly-usage-estimator.html"));
+});
+
 // Dedicated Monthly Bill Check Pages
 const monthlyPages = [
   "january-bill-check",

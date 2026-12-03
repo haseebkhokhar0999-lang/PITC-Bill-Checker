@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BN7QKZG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monthly Electricity Usage Estimator - Pakistan</title>
+  <meta name="description" content="Estimate your monthly electricity units, daily average, and rupee bill in Pakistan from last month's units or home appliances using 2026 NEPRA slabs.">
+  <link rel="canonical" href="https://www.bijlibillchecker.com/tools/monthly-usage-estimator">
+  <link rel="alternate" hreflang="en" href="https://www.bijlibillchecker.com/tools/monthly-usage-estimator">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.bijlibillchecker.com/tools/monthly-usage-estimator">
+  <meta property="og:title" content="Monthly Electricity Usage Estimator - Pakistan">
+  <meta property="og:description" content="Estimate your monthly electricity units, daily average, and rupee bill in Pakistan from last month's units or home appliances using 2026 NEPRA slabs.">
+  <meta property="og:image" content="https://www.bijlibillchecker.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.bijlibillchecker.com/tools/monthly-usage-estimator">
+  <meta name="twitter:title" content="Monthly Electricity Usage Estimator - Pakistan">
+  <meta name="twitter:description" content="Estimate your monthly electricity units, daily average, and rupee bill in Pakistan from last month's units or home appliances using 2026 NEPRA slabs.">
+  <meta name="twitter:image" content="https://www.bijlibillchecker.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How can I estimate my monthly electricity usage?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You can either enter last month's total units from your bill or tick your home appliances with quantity and daily hours. The estimator multiplies watts by hours and days and divides by 1,000 to find monthly units."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How many units per day does a normal home in Pakistan use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Many small homes without an AC use about 5 to 8 units per day (150 to 240 units per month). Homes running a 1.5 ton inverter AC for 8 hours a day can easily use 12 to 20 units per day."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which NEPRA tariff rates does this estimator use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "This estimator uses the 2026 NEPRA S.R.O. 279(I)/2026 residential slab rates (Unprotected, Protected, and Lifeline) used across all Pakistani DISCOs. It gives an estimate only for base unit charges."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much can I save by using 50 units less each month?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Saving 50 units per month can lower your bill by over Rs 1,400 to Rs 2,300+ under Unprotected slabs, and can even drop your account into a lower slab band if you cross a 100-unit boundary."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0066ff">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <style>
+    .est-hero { padding: 48px 0 28px; background: var(--bg-soft, #f8fafc); border-bottom: 1px solid var(--border-light); }
+    .est-wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+    .est-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 26px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); margin-top: 22px; }
+    .est-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .est-tab-btn { flex: 1; min-width: 210px; padding: 11px 16px; border: 1.5px solid var(--border-light); border-radius: 10px; background: var(--bg-card); color: var(--text-main); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .est-tab-btn.active { background: var(--blue-primary); color: #ffffff; border-color: var(--blue-primary); }
+    .est-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .est-field label { display: block; font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .est-field input, .est-field select { width: 100%; padding: 11px 13px; border: 1.5px solid var(--border-light); border-radius: 10px; font-size: 14.5px; font-family: inherit; background: var(--bg-card); color: var(--text-main); box-sizing: border-box; }
+    .est-field input:focus, .est-field select:focus { outline: none; border-color: var(--blue-primary); }
+    .est-app-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; margin-bottom: 16px; max-height: 360px; overflow-y: auto; padding-right: 4px; }
+    .est-app-row { display: grid; grid-template-columns: 20px 1fr 62px 68px; align-items: center; gap: 8px; padding: 9px 11px; border: 1px solid var(--border-light); border-radius: 10px; background: var(--bg-card); font-size: 13px; }
+    .est-app-row input[type="number"] { width: 100%; padding: 6px 7px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 13px; font-family: 'JetBrains Mono', monospace; background: var(--bg-card); color: var(--text-main); box-sizing: border-box; }
+    .est-app-name { font-weight: 600; color: var(--text-main); line-height: 1.25; }
+    .est-app-watts { display: block; font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
+    .est-btn { margin-top: 8px; width: 100%; padding: 13px 20px; background: var(--blue-primary); color: #ffffff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; transition: opacity 0.15s; }
+    .est-btn:hover { opacity: 0.92; }
+    .est-result { margin-top: 20px; padding: 18px 20px; border-radius: 12px; background: #eff6ff; border: 1.5px solid #bfdbfe; }
+    body[data-theme="dark"] .est-result { background: rgba(37, 99, 235, 0.14); border-color: rgba(59, 130, 246, 0.4); }
+    .est-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 12px; }
+    .est-stat-box { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 10px; padding: 14px; }
+    .est-stat-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .est-stat-val { font-size: 22px; font-weight: 800; color: var(--blue-primary); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+    .est-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 9999px; margin-bottom: 10px; }
+    .est-saving-box { padding: 10px 14px; border-radius: 9px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; font-size: 13.5px; font-weight: 700; margin-bottom: 8px; }
+    .est-section { max-width: 940px; margin: 28px auto; padding: 0 20px; }
+    .est-info-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 24px; margin-bottom: 22px; }
+    .est-table-wrap { overflow-x: auto; margin-top: 14px; }
+    .est-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .est-table th, .est-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-light); }
+    .est-table th { font-weight: 700; color: var(--text-main); background: rgba(0, 102, 255, 0.05); }
+    .est-table td.mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  </style>
+</head>
+<body data-page="monthly-usage-estimator">
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-link">
+        <div class="brand-icon-box">
+          <svg class="brand-bolt-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 3a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v17l-2.5-1.5-2.5 1.5-2.5-1.5-2.5 1.5-2.5-1.5L4 20V3z" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/>
+            <line x1="8" y1="7" x2="16" y2="7" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round"/>
+            <line x1="8" y1="10.5" x2="13" y2="10.5" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round"/>
+            <path d="M9 15l2 2 4.5-4.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">Check Bill Online</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">Check All Your Bills Online</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span data-i18n="navHome">Home</span>
+        </a>
+        <a href="/wapda-bill" class="nav-item"><span>WAPDA Calculator</span></a>
+        <a href="/tools/appliance-consumption-calculator" class="nav-item"><span>Appliance Calculator</span></a>
+        <a href="/blog/" class="nav-item"><span>Blog</span></a>
+        <a href="/faq" class="nav-item"><span>FAQ</span></a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="install-app-btn" id="installAppBtn" aria-label="Install App" title="Install Check Bill Online App">
+          <svg class="install-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="install-app-label">Install App</span>
+        </button>
+        <button type="button" class="theme-icon-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+          <svg class="sun-moon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="est-hero">
+    <div class="est-wrap">
+      <div class="pill-badge-wrap" style="margin-bottom: 10px;">
+        <span class="badge-wapda">2026 NEPRA Slabs</span>
+        <span class="badge-official"><span class="green-dot"></span> Estimate Only</span>
+      </div>
+      <h1 style="font-size: 34px; font-weight: 800; color: var(--text-main); line-height: 1.2; margin: 0 0 10px;">
+        Monthly Electricity Usage Estimator
+      </h1>
+      <p style="font-size: 15.5px; color: var(--text-muted); margin: 0; max-width: 740px; line-height: 1.6;">
+        Estimate your monthly electricity units, daily average, and rupee bill in Pakistan — either from last month's units or by ticking your home appliances.
+      </p>
+
+      <div class="est-card">
+        <div class="est-tabs" role="tablist" aria-label="Estimation Method">
+          <button type="button" class="est-tab-btn active" id="tabDirectBtn" data-mode="direct">Option A: Enter Last Month's Units</button>
+          <button type="button" class="est-tab-btn" id="tabAppliancesBtn" data-mode="appliances">Option B: Tick Home Appliances</button>
+        </div>
+
+        <form id="usageEstimatorForm" onsubmit="return false;">
+          <div id="panelDirect">
+            <div class="est-grid">
+              <div class="est-field">
+                <label for="lastMonthUnits">Last Month's Units (kWh)</label>
+                <input type="number" id="lastMonthUnits" min="1" max="20000" step="1" value="250">
+              </div>
+              <div class="est-field">
+                <label for="daysDirect">Days Per Month</label>
+                <input type="number" id="daysDirect" min="1" max="31" step="1" value="30">
+              </div>
+            </div>
+          </div>
+
+          <div id="panelAppliances" style="display: none;">
+            <p style="font-size: 13px; color: var(--text-muted); margin: 0 0 10px;">
+              Tick the appliances you use, then set <strong>Qty</strong> and <strong>Hours/Day</strong>:
+            </p>
+            <div class="est-app-list" id="appliancesContainer"></div>
+            <div class="est-grid">
+              <div class="est-field">
+                <label for="daysAppliances">Days Per Month</label>
+                <input type="number" id="daysAppliances" min="1" max="31" step="1" value="30">
+              </div>
+            </div>
+          </div>
+
+          <div class="est-grid">
+            <div class="est-field">
+              <label for="tariffSelect">Tariff Category</label>
+              <select id="tariffSelect">
+                <option value="unprotected" selected>Unprotected (Default)</option>
+                <option value="protected">Protected (Up to 200 units)</option>
+                <option value="lifeline">Lifeline (Up to 100 units)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="calcEstBtn" class="est-btn">Estimate Monthly Usage &amp; Cost</button>
+        </form>
+
+        <div class="est-result" id="estResultBox" aria-live="polite">
+          <span class="est-badge">Estimate only</span>
+          <div class="est-stats">
+            <div class="est-stat-box">
+              <div class="est-stat-label">Estimated Monthly Units</div>
+              <div class="est-stat-val" id="resMonthlyUnits">250.00 kWh</div>
+            </div>
+            <div class="est-stat-box">
+              <div class="est-stat-label">Average Units Per Day</div>
+              <div class="est-stat-val" id="resDailyUnits">8.33 kWh/day</div>
+            </div>
+            <div class="est-stat-box">
+              <div class="est-stat-label">Estimated Monthly Cost</div>
+              <div class="est-stat-val" id="resMonthlyCost">Rs 8,275.00</div>
+            </div>
+          </div>
+          <div class="est-saving-box" id="resSavingLine">
+            Tip: Using 50 units less saves about Rs 2,493.00 at the selected tariff.
+          </div>
+          <p id="resDetailNote" style="font-size: 13.5px; color: var(--text-body); margin: 0; line-height: 1.55;">
+            Estimate only — base energy cost using NEPRA S.R.O. 279(I)/2026 Unprotected slab. Printed bills also add FCA, QTA, taxes, and fixed fees.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="est-section">
+    <section class="est-info-card">
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 10px;">How the Estimate Works</h2>
+      <p style="font-size: 15px; color: var(--text-body); line-height: 1.7; margin: 0 0 10px;">
+        Your electricity meter counts energy in units (kWh). When you tick appliances, the estimator finds each appliance's monthly units using this simple formula and adds them up:
+      </p>
+      <div style="background: rgba(0, 102, 255, 0.06); border-left: 4px solid var(--blue-primary); padding: 12px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 12px;">
+        Monthly Units = (Watts &times; Hours per Day &times; Days per Month) &divide; 1,000
+      </div>
+      <p style="font-size: 15px; color: var(--text-body); line-height: 1.7; margin: 0;">
+        Then it divides total monthly units by days per month for your daily average, and multiplies by the <strong>2026 NEPRA S.R.O. 279(I)/2026</strong> slab rate. All numbers shown are an <strong>estimate only</strong>.
+      </p>
+    </section>
+
+    <section class="est-info-card">
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 8px;">Common Home Appliances &amp; Typical Watts</h2>
+      <p style="font-size: 14.5px; color: var(--text-muted); margin: 0;">
+        Preset watt values used in Option B above:
+      </p>
+      <div class="est-table-wrap">
+        <table class="est-table">
+          <thead>
+            <tr>
+              <th>Appliance</th>
+              <th>Typical Power (Watts)</th>
+              <th>1 Hour Use (Units)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1.5 Ton Inverter AC</td><td class="mono">1,200 W</td><td class="mono">1.20 units</td></tr>
+            <tr><td>1 Ton AC</td><td class="mono">1,000 W</td><td class="mono">1.00 unit</td></tr>
+            <tr><td>Microwave Oven</td><td class="mono">1,200 W</td><td class="mono">1.20 units</td></tr>
+            <tr><td>Electric Iron</td><td class="mono">1,000 W</td><td class="mono">1.00 unit</td></tr>
+            <tr><td>Water Pump</td><td class="mono">750 W</td><td class="mono">0.75 units</td></tr>
+            <tr><td>Washing Machine</td><td class="mono">500 W</td><td class="mono">0.50 units</td></tr>
+            <tr><td>UPS</td><td class="mono">300 W</td><td class="mono">0.30 units</td></tr>
+            <tr><td>Deep Freezer</td><td class="mono">200 W</td><td class="mono">0.20 units</td></tr>
+            <tr><td>Refrigerator</td><td class="mono">150 W</td><td class="mono">0.15 units</td></tr>
+            <tr><td>LED TV</td><td class="mono">100 W</td><td class="mono">0.10 units</td></tr>
+            <tr><td>Ceiling Fan</td><td class="mono">75 W</td><td class="mono">0.075 units</td></tr>
+            <tr><td>Laptop</td><td class="mono">65 W</td><td class="mono">0.065 units</td></tr>
+            <tr><td>Pedestal Fan</td><td class="mono">60 W</td><td class="mono">0.06 units</td></tr>
+            <tr><td>LED Bulb</td><td class="mono">12 W</td><td class="mono">0.012 units</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="est-info-card">
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 16px;">Common Questions</h2>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">1. How can I estimate my monthly electricity usage?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        Pick Option A to enter last month's units from your bill, or pick Option B to tick your home appliances with quantity and daily hours.
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">2. How many units per day does a normal home in Pakistan use?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        Many small homes without an AC use 5 to 8 units per day (150 to 240 units per month). Homes running a 1.5 ton inverter AC for 8 hours a day can easily use 12 to 20 units per day.
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">3. Which NEPRA tariff rates does this estimator use?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        It uses the 2026 NEPRA S.R.O. 279(I)/2026 residential slab rates (Unprotected, Protected, and Lifeline) used across all DISCOs. For a single appliance check, try our <a href="/tools/appliance-consumption-calculator" style="color: var(--blue-primary); font-weight: 600;">Appliance Electricity Calculator</a>.
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">4. How much can I save by using 50 units less each month?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0;">
+        Saving 50 units per month can reduce your base bill by Rs 1,400 to Rs 2,300+ under Unprotected slabs, and can even lower your slab rate if you drop below a 100-unit boundary.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="footer-brand-text">
+          <span class="footer-title" data-i18n="footerTitle">Check Bill Online</span>
+          <span class="footer-subtitle" data-i18n="footerSubtitle">All Pakistani DISCOs &amp; WAPDA</span>
+        </div>
+      </div>
+
+      <div class="footer-center">
+        <a href="/" class="footer-link">Home</a>
+        <span class="footer-divider">|</span>
+        <a href="/wapda-bill" class="footer-link">WAPDA Bill</a>
+        <span class="footer-divider">|</span>
+        <a href="/faq" class="footer-link">FAQ</a>
+        <span class="footer-divider">|</span>
+        <a href="/terms" class="footer-link">Terms &amp; Conditions</a>
+        <span class="footer-divider">|</span>
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <span class="footer-divider">|</span>
+        <a href="/about" class="footer-link">About Us</a>
+        <span class="footer-divider">|</span>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-serving-text">Made for a Better Pakistan 🇵🇰 💚</span>
+        <span class="footer-copy">&copy; 2026 Check Bill Online. All rights reserved.</span>
+      </div>
+
+      <div class="footer-disclaimer" style="width: 100%; text-align: center; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 4px; line-height: 1.5;">
+        Disclaimer: Check Bill Online is an independent, unofficial tool. It is not affiliated with, endorsed by, or connected to PITC, WAPDA, or any DISCO (LESCO, FESCO, IESCO, MEPCO, GEPCO, PESCO, QESCO, SEPCO, HESCO).
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-notification" id="toastNotification">
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    (function () {
+      const APPLIANCES = [
+        { id: 'ac15', name: '1.5 Ton Inverter AC', watts: 1200, checked: false, qty: 1, hours: 6 },
+        { id: 'ac10', name: '1 Ton AC', watts: 1000, checked: false, qty: 1, hours: 6 },
+        { id: 'fridge', name: 'Refrigerator', watts: 150, checked: true, qty: 1, hours: 24 },
+        { id: 'freezer', name: 'Deep Freezer', watts: 200, checked: false, qty: 1, hours: 24 },
+        { id: 'cfan', name: 'Ceiling Fan', watts: 75, checked: true, qty: 2, hours: 12 },
+        { id: 'pfan', name: 'Pedestal Fan', watts: 60, checked: false, qty: 1, hours: 8 },
+        { id: 'tv', name: 'LED TV', watts: 100, checked: true, qty: 1, hours: 4 },
+        { id: 'wash', name: 'Washing Machine', watts: 500, checked: false, qty: 1, hours: 1 },
+        { id: 'iron', name: 'Electric Iron', watts: 1000, checked: true, qty: 1, hours: 0.5 },
+        { id: 'pump', name: 'Water Pump', watts: 750, checked: false, qty: 1, hours: 1 },
+        { id: 'micro', name: 'Microwave Oven', watts: 1200, checked: false, qty: 1, hours: 0.5 },
+        { id: 'bulb', name: 'LED Bulb', watts: 12, checked: true, qty: 5, hours: 6 },
+        { id: 'laptop', name: 'Laptop', watts: 65, checked: false, qty: 1, hours: 4 },
+        { id: 'ups', name: 'UPS', watts: 300, checked: false, qty: 1, hours: 4 }
+      ];
+
+      const UNPROTECTED_SLABS = [
+        { max: 100, rate: 22.44, label: '1–100 units' },
+        { max: 200, rate: 28.91, label: '101–200 units' },
+        { max: 300, rate: 33.10, label: '201–300 units' },
+        { max: 400, rate: 36.46, label: '301–400 units' },
+        { max: 500, rate: 38.95, label: '401–500 units' },
+        { max: 600, rate: 40.22, label: '501–600 units' },
+        { max: 700, rate: 41.85, label: '601–700 units' },
+        { max: Infinity, rate: 47.20, label: 'Above 700 units' }
+      ];
+
+      function round2(n) {
+        return Math.round(n * 100) / 100;
+      }
+
+      function formatRs(amount) {
+        return 'Rs ' + round2(amount).toLocaleString('en-PK', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function calculateSlabs(units, tariffType) {
+        if (tariffType === 'lifeline') {
+          if (units > 100) {
+            return {
+              ok: false,
+              msg: `Estimate only — ${units.toFixed(2)} units exceeds the 100-unit Lifeline limit (1–50 at Rs 3.95, 51–100 at Rs 7.74). Switch to Unprotected for higher usage.`
+            };
+          }
+          const rate = units <= 50 ? 3.95 : 7.74;
+          return {
+            ok: true,
+            cost: round2(units * rate),
+            note: `Estimate only — base energy cost using NEPRA S.R.O. 279(I)/2026 Lifeline slab (Rs ${rate.toFixed(2)}/unit). Printed bills also add FCA, QTA, taxes, and fixed fees.`
+          };
+        }
+
+        if (tariffType === 'protected') {
+          if (units > 200) {
+            return {
+              ok: false,
+              msg: `Estimate only — ${units.toFixed(2)} units exceeds the 200-unit Protected limit (1–100 at Rs 10.54, 101–200 at Rs 13.01). Switch to Unprotected for higher usage.`
+            };
+          }
+          const first = Math.min(units, 100);
+          const second = Math.max(0, units - 100);
+          const cost = round2(first * 10.54 + second * 13.01);
+          return {
+            ok: true,
+            cost,
+            note: `Estimate only — base energy cost using NEPRA S.R.O. 279(I)/2026 Protected slab (1–100 at Rs 10.54, 101–200 at Rs 13.01). Printed bills also add FCA, QTA, taxes, and fixed fees.`
+          };
+        }
+
+        const slab = UNPROTECTED_SLABS.find(s => units <= s.max) || UNPROTECTED_SLABS[UNPROTECTED_SLABS.length - 1];
+        return {
+          ok: true,
+          cost: round2(units * slab.rate),
+          note: `Estimate only — base energy cost using NEPRA S.R.O. 279(I)/2026 Unprotected slab (${slab.label} at Rs ${slab.rate.toFixed(2)}/unit). Printed bills also add FCA, QTA, taxes, and fixed fees.`
+        };
+      }
+
+      const appContainer = document.getElementById('appliancesContainer');
+      APPLIANCES.forEach(a => {
+        const row = document.createElement('label');
+        row.className = 'est-app-row';
+        row.innerHTML =
+          `<input type="checkbox" data-id="${a.id}" ${a.checked ? 'checked' : ''}>` +
+          `<span class="est-app-name">${a.name}<span class="est-app-watts">${a.watts}W</span></span>` +
+          `<input type="number" data-qty="${a.id}" min="1" max="50" step="1" value="${a.qty}" title="Quantity" aria-label="${a.name} quantity">` +
+          `<input type="number" data-hrs="${a.id}" min="0" max="24" step="0.5" value="${a.hours}" title="Hours per day" aria-label="${a.name} hours per day">`;
+        appContainer.appendChild(row);
+      });
+
+      let currentMode = 'direct';
+      const tabDirectBtn = document.getElementById('tabDirectBtn');
+      const tabAppliancesBtn = document.getElementById('tabAppliancesBtn');
+      const panelDirect = document.getElementById('panelDirect');
+      const panelAppliances = document.getElementById('panelAppliances');
+      const lastMonthInput = document.getElementById('lastMonthUnits');
+      const daysDirectInput = document.getElementById('daysDirect');
+      const daysAppliancesInput = document.getElementById('daysAppliances');
+      const tariffSelect = document.getElementById('tariffSelect');
+      const resMonthlyUnits = document.getElementById('resMonthlyUnits');
+      const resDailyUnits = document.getElementById('resDailyUnits');
+      const resMonthlyCost = document.getElementById('resMonthlyCost');
+      const resSavingLine = document.getElementById('resSavingLine');
+      const resDetailNote = document.getElementById('resDetailNote');
+
+      function switchMode(mode) {
+        currentMode = mode;
+        tabDirectBtn.classList.toggle('active', mode === 'direct');
+        tabAppliancesBtn.classList.toggle('active', mode === 'appliances');
+        panelDirect.style.display = mode === 'direct' ? 'block' : 'none';
+        panelAppliances.style.display = mode === 'appliances' ? 'block' : 'none';
+        runEstimate();
+      }
+
+      tabDirectBtn.addEventListener('click', () => switchMode('direct'));
+      tabAppliancesBtn.addEventListener('click', () => switchMode('appliances'));
+
+      function runEstimate() {
+        let units = 0;
+        let days = 30;
+
+        if (currentMode === 'direct') {
+          units = Number(lastMonthInput.value);
+          days = Number(daysDirectInput.value);
+          if (!Number.isFinite(units) || units < 0 || !Number.isFinite(days) || days <= 0) {
+            resMonthlyUnits.textContent = '—';
+            resDailyUnits.textContent = '—';
+            resMonthlyCost.textContent = '—';
+            resSavingLine.textContent = 'Enter valid positive numbers for units and days.';
+            return;
+          }
+        } else {
+          days = Number(daysAppliancesInput.value);
+          if (!Number.isFinite(days) || days <= 0) days = 30;
+          APPLIANCES.forEach(a => {
+            const cb = appContainer.querySelector(`input[data-id="${a.id}"]`);
+            if (cb && cb.checked) {
+              const qty = Math.max(0, Number(appContainer.querySelector(`input[data-qty="${a.id}"]`).value) || 0);
+              const hrs = Math.max(0, Number(appContainer.querySelector(`input[data-hrs="${a.id}"]`).value) || 0);
+              units += (a.watts * qty * hrs * days) / 1000;
+            }
+          });
+        }
+
+        units = round2(units);
+        const daily = round2(units / days);
+        const tariff = tariffSelect.value;
+        const est = calculateSlabs(units, tariff);
+
+        resMonthlyUnits.textContent = units.toFixed(2) + ' kWh';
+        resDailyUnits.textContent = daily.toFixed(2) + ' kWh/day';
+
+        if (est.ok) {
+          resMonthlyCost.textContent = formatRs(est.cost);
+          resDetailNote.textContent = est.note;
+          const lowerUnits = Math.max(0, round2(units - 50));
+          const lowerEst = calculateSlabs(lowerUnits, tariff);
+          if (lowerEst.ok) {
+            const saved = round2(est.cost - lowerEst.cost);
+            resSavingLine.textContent = `Using 50 units less saves about ${formatRs(saved)} at the selected tariff.`;
+          } else {
+            resSavingLine.textContent = 'Using 50 units less lowers your monthly electricity bill.';
+          }
+        } else {
+          resMonthlyCost.textContent = 'Over limit';
+          resDetailNote.textContent = est.msg;
+          resSavingLine.textContent = 'Switch to Unprotected tariff to see estimated cost and 50-unit savings.';
+        }
+      }
+
+      document.getElementById('usageEstimatorForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        runEstimate();
+      });
+      tariffSelect.addEventListener('change', runEstimate);
+      runEstimate();
+    })();
+  </script>
+  <script src="/app.js"></script>
+  <script src="/pwa.js" defer></script>
+</body>
+</html>
