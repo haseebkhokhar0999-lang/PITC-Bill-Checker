@@ -311,6 +311,10 @@ app.get("/wrong-meter-reading", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "wrong-meter-reading.html"));
 });
 
+app.get("/ac-electricity-consumption", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "ac-electricity-consumption.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
