@@ -311,6 +311,10 @@ app.get("/tools/monthly-usage-estimator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "monthly-usage-estimator.html"));
 });
 
+app.get("/tools/unit-converter", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "tools", "unit-converter.html"));
+});
+
 // Dedicated Monthly Bill Check Pages
 const monthlyPages = [
   "january-bill-check",
