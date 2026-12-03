@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BN7QKZG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solar Savings Calculator - Save on Electricity Bill Pakistan</title>
+  <meta name="description" content="Calculate solar panel monthly units, electricity bill savings, payback period, and 25-year savings in Pakistan using 2026 NEPRA tariff slabs.">
+  <link rel="canonical" href="https://www.bijlibillchecker.com/tools/solar-savings-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.bijlibillchecker.com/tools/solar-savings-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.bijlibillchecker.com/tools/solar-savings-calculator">
+  <meta property="og:title" content="Solar Savings Calculator - Save on Electricity Bill Pakistan">
+  <meta property="og:description" content="Calculate solar panel monthly units, electricity bill savings, payback period, and 25-year savings in Pakistan using 2026 NEPRA tariff slabs.">
+  <meta property="og:image" content="https://www.bijlibillchecker.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.bijlibillchecker.com/tools/solar-savings-calculator">
+  <meta name="twitter:title" content="Solar Savings Calculator - Save on Electricity Bill Pakistan">
+  <meta name="twitter:description" content="Calculate solar panel monthly units, electricity bill savings, payback period, and 25-year savings in Pakistan using 2026 NEPRA tariff slabs.">
+  <meta name="twitter:image" content="https://www.bijlibillchecker.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many electricity units does a 5 kW solar system produce per month in Pakistan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Using the Pakistan average of 130 units per kW per month, a 5 kW solar system produces about 650 units per month (estimate only). Actual generation depends on location, weather, panel direction, and shading."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is the solar payback period calculated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Divide the total solar system cost in rupees by your estimated yearly electricity bill saving. For example, a Rs 1,000,000 system saving Rs 250,000 per year pays back in about 4 years."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which NEPRA electricity slabs does this solar calculator use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It uses the 2026 NEPRA S.R.O. 279(I)/2026 residential slab rates (Unprotected and Protected) used across Pakistani DISCOs. The result is an estimate only for base unit savings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What factors change real solar panel output?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Actual solar generation depends on your city's sunlight, seasonal weather, roof direction and tilt angle, dust on panels, and shade from nearby trees or buildings."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0066ff">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <style>
+    .sol-hero { padding: 48px 0 28px; background: var(--bg-soft, #f8fafc); border-bottom: 1px solid var(--border-light); }
+    .sol-wrap { max-width: 940px; margin: 0 auto; padding: 0 20px; }
+    .sol-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 26px; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06); margin-top: 22px; }
+    .sol-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .sol-field label { display: block; font-size: 13px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .sol-field input, .sol-field select { width: 100%; padding: 11px 13px; border: 1.5px solid var(--border-light); border-radius: 10px; font-size: 14.5px; font-family: inherit; background: var(--bg-card); color: var(--text-main); box-sizing: border-box; }
+    .sol-field input:focus, .sol-field select:focus { outline: none; border-color: var(--blue-primary); }
+    .sol-btn { margin-top: 18px; width: 100%; padding: 13px 20px; background: var(--blue-primary); color: #ffffff; border: none; border-radius: 10px; font-size: 15.5px; font-weight: 700; cursor: pointer; transition: opacity 0.15s; }
+    .sol-btn:hover { opacity: 0.92; }
+    .sol-result { margin-top: 20px; padding: 18px 20px; border-radius: 12px; background: #eff6ff; border: 1.5px solid #bfdbfe; }
+    body[data-theme="dark"] .sol-result { background: rgba(37, 99, 235, 0.14); border-color: rgba(59, 130, 246, 0.4); }
+    .sol-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .sol-stat-box { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 10px; padding: 13px; }
+    .sol-stat-label { font-size: 11.5px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .sol-stat-val { font-size: 20px; font-weight: 800; color: var(--blue-primary); margin-top: 4px; font-family: 'JetBrains Mono', monospace; }
+    .sol-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 9999px; margin-bottom: 10px; }
+    .sol-section { max-width: 940px; margin: 28px auto; padding: 0 20px; }
+    .sol-info-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 24px; margin-bottom: 22px; }
+    .sol-table-wrap { overflow-x: auto; margin-top: 14px; }
+    .sol-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .sol-table th, .sol-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border-light); }
+    .sol-table th { font-weight: 700; color: var(--text-main); background: rgba(0, 102, 255, 0.05); }
+    .sol-table td.mono { font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+  </style>
+</head>
+<body data-page="solar-savings-calculator">
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-link">
+        <div class="brand-icon-box">
+          <svg class="brand-bolt-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 3a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v17l-2.5-1.5-2.5 1.5-2.5-1.5-2.5 1.5-2.5-1.5L4 20V3z" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/>
+            <line x1="8" y1="7" x2="16" y2="7" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round"/>
+            <line x1="8" y1="10.5" x2="13" y2="10.5" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round"/>
+            <path d="M9 15l2 2 4.5-4.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">Check Bill Online</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">Check All Your Bills Online</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span data-i18n="navHome">Home</span>
+        </a>
+        <a href="/wapda-bill" class="nav-item"><span>WAPDA Calculator</span></a>
+        <a href="/tools/appliance-consumption-calculator" class="nav-item"><span>Appliance Calculator</span></a>
+        <a href="/blog/" class="nav-item"><span>Blog</span></a>
+        <a href="/faq" class="nav-item"><span>FAQ</span></a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="install-app-btn" id="installAppBtn" aria-label="Install App" title="Install Check Bill Online App">
+          <svg class="install-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="install-app-label">Install App</span>
+        </button>
+        <button type="button" class="theme-icon-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+          <svg class="sun-moon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sol-hero">
+    <div class="sol-wrap">
+      <div class="pill-badge-wrap" style="margin-bottom: 10px;">
+        <span class="badge-wapda">2026 NEPRA Slabs</span>
+        <span class="badge-official"><span class="green-dot"></span> Estimate Only</span>
+      </div>
+      <h1 style="font-size: 34px; font-weight: 800; color: var(--text-main); line-height: 1.2; margin: 0 0 10px;">
+        Solar Savings Calculator
+      </h1>
+      <p style="font-size: 15.5px; color: var(--text-muted); margin: 0; max-width: 740px; line-height: 1.6;">
+        Estimate how many units a 3kW, 5kW, or 10kW solar system generates in Pakistan, how much you save on your monthly bill, and your payback time.
+      </p>
+
+      <div class="sol-card">
+        <form id="solarCalcForm" onsubmit="return false;">
+          <div class="sol-grid">
+            <div class="sol-field">
+              <label for="monthlyUnits">Monthly Units Used</label>
+              <input type="number" id="monthlyUnits" min="1" max="20000" step="1" value="500" required>
+            </div>
+
+            <div class="sol-field">
+              <label for="solarSizeSelect">Solar System Size (kW)</label>
+              <select id="solarSizeSelect">
+                <option value="3">3 kW (Small Home)</option>
+                <option value="5" selected>5 kW (Medium Home)</option>
+                <option value="10">10 kW (Large Home)</option>
+                <option value="custom">Custom kW</option>
+              </select>
+            </div>
+
+            <div class="sol-field">
+              <label for="solarKwInput">System Size (kW)</label>
+              <input type="number" id="solarKwInput" min="1" max="100" step="0.5" value="5" required>
+            </div>
+
+            <div class="sol-field">
+              <label for="systemCostInput">System Cost (Rs)</label>
+              <input type="number" id="systemCostInput" min="10000" max="50000000" step="10000" value="1000000" required>
+            </div>
+
+            <div class="sol-field">
+              <label for="solarTariff">Tariff Category</label>
+              <select id="solarTariff">
+                <option value="unprotected" selected>Unprotected (Default)</option>
+                <option value="protected">Protected (Up to 200 units)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" id="calcSolarBtn" class="sol-btn">Calculate Solar Savings</button>
+        </form>
+
+        <div class="sol-result" id="solarResultBox" aria-live="polite">
+          <span class="sol-badge">Estimate only</span>
+          <div class="sol-stats">
+            <div class="sol-stat-box">
+              <div class="sol-stat-label">Monthly Generation</div>
+              <div class="sol-stat-val" id="resGenUnits">650 units</div>
+            </div>
+            <div class="sol-stat-box">
+              <div class="sol-stat-label">Monthly Bill Saving</div>
+              <div class="sol-stat-val" id="resMonthlySave">Rs 19,475.00</div>
+            </div>
+            <div class="sol-stat-box">
+              <div class="sol-stat-label">Yearly Saving</div>
+              <div class="sol-stat-val" id="resYearlySave">Rs 233,700</div>
+            </div>
+            <div class="sol-stat-box">
+              <div class="sol-stat-label">Payback Period</div>
+              <div class="sol-stat-val" id="resPayback">4 yrs 3 mos</div>
+            </div>
+            <div class="sol-stat-box">
+              <div class="sol-stat-label">25-Year Saving</div>
+              <div class="sol-stat-val" id="res25Year">Rs 5,842,500</div>
+            </div>
+          </div>
+          <p id="resSolarNote" style="font-size: 13.5px; color: var(--text-body); margin: 0 0 6px; line-height: 1.55;">
+            Estimate only — based on 130 units/kW/month and 2026 NEPRA S.R.O. 279(I)/2026 slab rates.
+          </p>
+          <p style="font-size: 13px; color: var(--text-muted); margin: 0; line-height: 1.5;">
+            Actual generation depends on location, weather, panel direction, and shading.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="sol-section">
+    <section class="sol-info-card">
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 10px;">How Solar Saving Is Calculated</h2>
+      <p style="font-size: 15px; color: var(--text-body); line-height: 1.7; margin: 0 0 10px;">
+        In Pakistan, solar panels produce about <strong>130 units per kW each month</strong> on average. The calculator finds your monthly solar units using this simple formula:
+      </p>
+      <div style="background: rgba(0, 102, 255, 0.06); border-left: 4px solid var(--blue-primary); padding: 12px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 12px;">
+        Monthly Solar Units = System Size (kW) &times; 130 units per month
+      </div>
+      <p style="font-size: 15px; color: var(--text-body); line-height: 1.7; margin: 0;">
+        It then subtracts those solar units from your monthly electricity usage and compares the bill before and after solar using the <strong>2026 NEPRA S.R.O. 279(I)/2026</strong> slabs. All figures are an <strong>estimate only</strong>.
+      </p>
+    </section>
+
+    <section class="sol-info-card">
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 8px;">Solar System Sizes &amp; Monthly Generation in Pakistan</h2>
+      <p style="font-size: 14.5px; color: var(--text-muted); margin: 0;">
+        Average monthly electricity units produced using 130 units per kW per month (estimate only):
+      </p>
+      <div class="sol-table-wrap">
+        <table class="sol-table">
+          <thead>
+            <tr>
+              <th>Solar System Size</th>
+              <th>Monthly Generation (Est.)</th>
+              <th>Default System Cost (Rs 200,000/kW)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>3 kW System</td><td class="mono">390 units / month</td><td class="mono">Rs 600,000</td></tr>
+            <tr><td>5 kW System</td><td class="mono">650 units / month</td><td class="mono">Rs 1,000,000</td></tr>
+            <tr><td>10 kW System</td><td class="mono">1,300 units / month</td><td class="mono">Rs 2,000,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="sol-info-card">
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 16px;">Common Questions</h2>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">1. How many units does a 5 kW solar system produce per month in Pakistan?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        At the Pakistan average of 130 units per kW per month, a 5 kW system produces about 650 units per month (estimate only).
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">2. How is the solar payback period calculated?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        Divide your total system cost in rupees by your estimated yearly bill saving. This shows how many years and months it takes to recover your cost.
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">3. Which NEPRA electricity slabs does this solar calculator use?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        It uses the same 2026 NEPRA S.R.O. 279(I)/2026 Protected and Unprotected slabs used on our <a href="/wapda-bill#calculator" style="color: var(--blue-primary); font-weight: 600;">WAPDA Bill Calculator</a>.
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">4. Why can my real solar savings be higher or lower?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0;">
+        Actual generation depends on your location, weather, panel direction, and shading, and printed bills also include taxes, FCA, and QTA.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="footer-brand-text">
+          <span class="footer-title" data-i18n="footerTitle">Check Bill Online</span>
+          <span class="footer-subtitle" data-i18n="footerSubtitle">All Pakistani DISCOs &amp; WAPDA</span>
+        </div>
+      </div>
+
+      <div class="footer-center">
+        <a href="/" class="footer-link">Home</a>
+        <span class="footer-divider">|</span>
+        <a href="/wapda-bill" class="footer-link">WAPDA Bill</a>
+        <span class="footer-divider">|</span>
+        <a href="/faq" class="footer-link">FAQ</a>
+        <span class="footer-divider">|</span>
+        <a href="/terms" class="footer-link">Terms &amp; Conditions</a>
+        <span class="footer-divider">|</span>
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <span class="footer-divider">|</span>
+        <a href="/about" class="footer-link">About Us</a>
+        <span class="footer-divider">|</span>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-serving-text">Made for a Better Pakistan 🇵🇰 💚</span>
+        <span class="footer-copy">&copy; 2026 Check Bill Online. All rights reserved.</span>
+      </div>
+
+      <div class="footer-disclaimer" style="width: 100%; text-align: center; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 4px; line-height: 1.5;">
+        Disclaimer: Check Bill Online is an independent, unofficial tool. It is not affiliated with, endorsed by, or connected to PITC, WAPDA, or any DISCO (LESCO, FESCO, IESCO, MEPCO, GEPCO, PESCO, QESCO, SEPCO, HESCO).
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-notification" id="toastNotification">
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    (function () {
+      const UNPROTECTED_SLABS = [
+        { max: 100, rate: 22.44 },
+        { max: 200, rate: 28.91 },
+        { max: 300, rate: 33.10 },
+        { max: 400, rate: 36.46 },
+        { max: 500, rate: 38.95 },
+        { max: 600, rate: 40.22 },
+        { max: 700, rate: 41.85 },
+        { max: Infinity, rate: 47.20 }
+      ];
+
+      function round2(n) {
+        return Math.round(n * 100) / 100;
+      }
+
+      function formatRs(amount, decimals = 2) {
+        return 'Rs ' + round2(amount).toLocaleString('en-PK', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      function slabBillCost(units, tariff) {
+        if (units <= 0) return 0;
+        if (tariff === 'protected' && units <= 200) {
+          const first = Math.min(units, 100);
+          const second = Math.max(0, units - 100);
+          return round2(first * 10.54 + second * 13.01);
+        }
+        const slab = UNPROTECTED_SLABS.find(s => units <= s.max) || UNPROTECTED_SLABS[UNPROTECTED_SLABS.length - 1];
+        return round2(units * slab.rate);
+      }
+
+      const unitsEl = document.getElementById('monthlyUnits');
+      const sizeSelect = document.getElementById('solarSizeSelect');
+      const kwEl = document.getElementById('solarKwInput');
+      const costEl = document.getElementById('systemCostInput');
+      const tariffEl = document.getElementById('solarTariff');
+
+      const resGen = document.getElementById('resGenUnits');
+      const resMonthly = document.getElementById('resMonthlySave');
+      const resYearly = document.getElementById('resYearlySave');
+      const resPayback = document.getElementById('resPayback');
+      const res25 = document.getElementById('res25Year');
+      const resNote = document.getElementById('resSolarNote');
+
+      function runSolarCalc() {
+        const used = Math.max(0, Number(unitsEl.value) || 0);
+        const kw = Math.max(0.1, Number(kwEl.value) || 0);
+        const sysCost = Math.max(0, Number(costEl.value) || 0);
+        const tariff = tariffEl.value;
+
+        const genUnits = round2(kw * 130);
+        const billBefore = slabBillCost(used, tariff);
+        const netUnits = Math.max(0, round2(used - genUnits));
+        const billAfter = slabBillCost(netUnits, tariff);
+
+        const monthlySave = round2(Math.max(0, billBefore - billAfter));
+        const yearlySave = round2(monthlySave * 12);
+        const save25 = round2(yearlySave * 25);
+
+        resGen.textContent = Math.round(genUnits).toLocaleString() + ' units';
+        resMonthly.textContent = formatRs(monthlySave, 2);
+        resYearly.textContent = formatRs(yearlySave, 0);
+        res25.textContent = formatRs(save25, 0);
+
+        if (yearlySave > 0 && sysCost > 0) {
+          const totalMonths = Math.round((sysCost / yearlySave) * 12);
+          const yrs = Math.floor(totalMonths / 12);
+          const mos = totalMonths % 12;
+          resPayback.textContent = `${yrs} yrs ${mos} mos`;
+        } else {
+          resPayback.textContent = '—';
+        }
+
+        let extraNote = '';
+        if (tariff === 'protected' && used > 200) {
+          extraNote = ' (Protected tariff only applies up to 200 units/month, so Unprotected slabs were used above 200 units.)';
+        }
+        resNote.textContent = `Estimate only — based on 130 units/kW/month and 2026 NEPRA S.R.O. 279(I)/2026 slab rates.${extraNote}`;
+      }
+
+      sizeSelect.addEventListener('change', function () {
+        if (sizeSelect.value !== 'custom') {
+          const kw = Number(sizeSelect.value);
+          kwEl.value = kw;
+          costEl.value = kw * 200000;
+        }
+        runSolarCalc();
+      });
+
+      kwEl.addEventListener('input', function () {
+        sizeSelect.value = 'custom';
+        const kw = Number(kwEl.value);
+        if (Number.isFinite(kw) && kw > 0) {
+          costEl.value = Math.round(kw * 200000);
+        }
+      });
+
+      document.getElementById('solarCalcForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        runSolarCalc();
+      });
+      tariffEl.addEventListener('change', runSolarCalc);
+      runSolarCalc();
+    })();
+  </script>
+  <script src="/app.js"></script>
+  <script src="/pwa.js" defer></script>
+</body>
+</html>
