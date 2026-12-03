@@ -370,6 +370,7 @@ discoPages.forEach((page) => {
 
 // Blog Section Pages
 const blogPosts = [
+  "december-2026-fca-83-paisa",
   "november-2026-fca-rs-2-37",
   "qesco-new-connection",
   "fesco-helpline-complaints",
