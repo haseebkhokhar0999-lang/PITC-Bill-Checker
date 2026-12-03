@@ -315,6 +315,10 @@ app.get("/ac-electricity-consumption", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "ac-electricity-consumption.html"));
 });
 
+app.get("/refrigerator-electricity-consumption", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "refrigerator-electricity-consumption.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
