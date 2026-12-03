@@ -307,6 +307,10 @@ app.get("/bill-not-found", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "bill-not-found.html"));
 });
 
+app.get("/wrong-meter-reading", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "wrong-meter-reading.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
