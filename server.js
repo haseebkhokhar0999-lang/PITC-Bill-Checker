@@ -315,6 +315,10 @@ app.get("/tools/unit-converter", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "unit-converter.html"));
 });
 
+app.get("/tools/load-calculator", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "tools", "load-calculator.html"));
+});
+
 // Dedicated Monthly Bill Check Pages
 const monthlyPages = [
   "january-bill-check",
