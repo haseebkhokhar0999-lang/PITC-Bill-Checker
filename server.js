@@ -327,6 +327,10 @@ app.get("/tv-electricity-consumption", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tv-electricity-consumption.html"));
 });
 
+app.get("/washing-machine-electricity-consumption", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "washing-machine-electricity-consumption.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
