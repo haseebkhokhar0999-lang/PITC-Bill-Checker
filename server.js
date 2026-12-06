@@ -335,6 +335,10 @@ app.get("/iron-electricity-consumption", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "iron-electricity-consumption.html"));
 });
 
+app.get("/water-pump-electricity-consumption", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "water-pump-electricity-consumption.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
