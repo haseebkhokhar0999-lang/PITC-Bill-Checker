@@ -351,6 +351,10 @@ app.get("/ups-electricity-consumption", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "ups-electricity-consumption.html"));
 });
 
+app.get("/how-to-find-your-reference-number", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "how-to-find-your-reference-number.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
