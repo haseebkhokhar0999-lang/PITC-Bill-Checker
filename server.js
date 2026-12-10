@@ -359,6 +359,10 @@ app.get("/how-to-read-your-electricity-bill", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "how-to-read-your-electricity-bill.html"));
 });
 
+app.get("/load-shedding-schedule", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "load-shedding-schedule.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
