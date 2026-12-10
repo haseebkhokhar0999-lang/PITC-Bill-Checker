@@ -363,6 +363,10 @@ app.get("/load-shedding-schedule", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "load-shedding-schedule.html"));
 });
 
+app.get("/how-to-file-electricity-complaint", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "how-to-file-electricity-complaint.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
