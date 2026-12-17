@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5BN7QKZG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gas Bill Calculator - Estimate Gas Bill Pakistan</title>
+  <meta name="description" content="Estimate your Pakistani gas bill using your own bill's units, per-unit rate, and fixed charges. Simple formula guide and FAQs (estimate only).">
+  <link rel="canonical" href="https://www.bijlibillchecker.com/tools/gas-bill-calculator">
+  <link rel="alternate" hreflang="en" href="https://www.bijlibillchecker.com/tools/gas-bill-calculator">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.bijlibillchecker.com/tools/gas-bill-calculator">
+  <meta property="og:title" content="Gas Bill Calculator - Estimate Gas Bill Pakistan">
+  <meta property="og:description" content="Estimate your Pakistani gas bill using your own bill's units, per-unit rate, and fixed charges. Simple formula guide and FAQs (estimate only).">
+  <meta property="og:image" content="https://www.bijlibillchecker.com/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://www.bijlibillchecker.com/tools/gas-bill-calculator">
+  <meta name="twitter:title" content="Gas Bill Calculator - Estimate Gas Bill Pakistan">
+  <meta name="twitter:description" content="Estimate your Pakistani gas bill using your own bill's units, per-unit rate, and fixed charges. Simple formula guide and FAQs (estimate only).">
+  <meta name="twitter:image" content="https://www.bijlibillchecker.com/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How is a gas bill calculated in Pakistan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The basic gas bill formula is: gas units used multiplied by the per-unit rate printed on your bill, plus any fixed charges shown on your bill. Taxes and other line items on your printed bill may be extra (estimate only)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I find the gas units and rate on my gas bill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Both your gas units used and the per-unit rate are printed on your paper or duplicate SNGPL or SSGC gas bill inside the billing details section."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I need to enter the rate from my own bill?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Gas rates change by OGRA notification, so always check the rate printed on your latest bill and do not use an old rate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are fixed charges required in this calculator?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fixed charges are optional and default to 0. If your gas bill lists fixed charges, you can enter that amount to include it in the estimate."
+      }
+    }
+  ]
+}
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0066ff">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <style>
+    .gas-hero { padding: 48px 0 28px; background: var(--bg-soft, #f8fafc); border-bottom: 1px solid var(--border-light); }
+    .gas-wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+    .gas-section { max-width: 920px; margin: 28px auto; padding: 0 20px; }
+    .gas-card { background: var(--bg-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 24px; margin-bottom: 20px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04); }
+    .gas-badge { display: inline-block; font-size: 11.5px; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; padding: 3px 9px; border-radius: 9999px; margin-bottom: 10px; }
+    .gas-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 14px; }
+    .gas-field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--text-main); margin-bottom: 6px; }
+    .gas-field input { width: 100%; padding: 11px 13px; border: 1px solid var(--border-light); border-radius: 10px; font-size: 14.5px; background: var(--bg-main, #ffffff); color: var(--text-main); box-sizing: border-box; }
+    .gas-btn { margin-top: 16px; padding: 12px 22px; background: var(--blue-primary, #0066ff); color: #ffffff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .gas-result { margin-top: 18px; padding: 18px; border-radius: 12px; background: rgba(0, 102, 255, 0.05); border: 1px solid var(--border-light); display: none; }
+    .gas-result-row { display: flex; justify-content: space-between; padding: 6px 0; font-size: 14.5px; color: var(--text-body); }
+    .gas-result-total { border-top: 1px solid var(--border-light); margin-top: 8px; padding-top: 10px; font-size: 17px; font-weight: 800; color: var(--text-main); }
+    .mono { font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+  </style>
+</head>
+<body data-page="gas-bill-calculator">
+
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-link">
+        <div class="brand-icon-box">
+          <svg class="brand-bolt-svg" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 3a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v17l-2.5-1.5-2.5 1.5-2.5-1.5-2.5 1.5-2.5-1.5L4 20V3z" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/>
+            <line x1="8" y1="7" x2="16" y2="7" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round"/>
+            <line x1="8" y1="10.5" x2="13" y2="10.5" stroke="#ffffff" stroke-width="1.75" stroke-linecap="round"/>
+            <path d="M9 15l2 2 4.5-4.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">Check Bill Online</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">Check All Your Bills Online</span>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <a href="/" class="nav-item">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+          <span data-i18n="navHome">Home</span>
+        </a>
+        <a href="/wapda-bill" class="nav-item"><span>WAPDA Calculator</span></a>
+        <a href="/tools/appliance-consumption-calculator" class="nav-item"><span>Appliance Calculator</span></a>
+        <a href="/blog/" class="nav-item"><span>Blog</span></a>
+        <a href="/faq" class="nav-item"><span>FAQ</span></a>
+      </nav>
+
+      <div class="nav-right">
+        <button type="button" class="install-app-btn" id="installAppBtn" aria-label="Install App" title="Install Check Bill Online App">
+          <svg class="install-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span class="install-app-label">Install App</span>
+        </button>
+        <button type="button" class="theme-icon-btn" id="themeToggleBtn" aria-label="Toggle Theme" title="Toggle Light/Dark Theme">
+          <svg class="sun-moon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="gas-hero">
+    <div class="gas-wrap">
+      <div class="pill-badge-wrap" style="margin-bottom: 10px;">
+        <span class="badge-wapda">Utility Calculator</span>
+        <span class="badge-official"><span class="green-dot"></span> Estimate Only</span>
+      </div>
+      <h1 style="font-size: 34px; font-weight: 800; color: var(--text-main); line-height: 1.2; margin: 0 0 12px;">
+        Gas Bill Calculator
+      </h1>
+      <p style="font-size: 16px; color: var(--text-body); margin: 0; max-width: 760px; line-height: 1.65;">
+        Enter the gas units, per-unit rate, and fixed charges printed on your own bill to calculate an estimated gas bill total.
+      </p>
+    </div>
+  </section>
+
+  <main class="gas-section">
+    <section class="gas-card">
+      <span class="gas-badge">Estimate only</span>
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 8px;">Calculate Your Estimated Gas Bill</h2>
+      <p style="font-size: 14.5px; color: var(--text-body); margin: 0; line-height: 1.6;">
+        Use the exact numbers printed on your latest gas bill.
+      </p>
+
+      <form id="gasCalcForm" onsubmit="return calculateGasBill(event);">
+        <div class="gas-form-grid">
+          <div class="gas-field">
+            <label for="gasUnits">A. Gas Units Used This Month</label>
+            <input type="number" id="gasUnits" min="0" step="any" placeholder="Enter units from your bill" required>
+          </div>
+          <div class="gas-field">
+            <label for="gasRate">B. Per-Unit Rate (from your bill, Rs)</label>
+            <input type="number" id="gasRate" min="0" step="any" placeholder="Enter rate from your bill" required>
+          </div>
+          <div class="gas-field">
+            <label for="gasFixed">C. Fixed Charges (optional, Rs)</label>
+            <input type="number" id="gasFixed" min="0" step="any" value="0" placeholder="0">
+          </div>
+        </div>
+        <button type="submit" class="gas-btn">Calculate Estimated Bill</button>
+      </form>
+
+      <div class="gas-result" id="gasResultBox" aria-live="polite">
+        <div style="font-size: 12px; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 8px;">
+          Estimate only
+        </div>
+        <div class="gas-result-row">
+          <span>Gas Cost (Units &times; Rate)</span>
+          <span class="mono" id="resGasCost">Rs 0.00</span>
+        </div>
+        <div class="gas-result-row">
+          <span>Fixed Charges</span>
+          <span class="mono" id="resFixedCost">Rs 0.00</span>
+        </div>
+        <div class="gas-result-row gas-result-total">
+          <span>Estimated Total (Estimate only)</span>
+          <span class="mono" id="resTotalCost">Rs 0.00</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text-muted); margin: 10px 0 0; line-height: 1.55;">
+          Gas rates change by OGRA notification, so always check the rate printed on your latest bill &mdash; do not use an old rate.
+        </p>
+      </div>
+    </section>
+
+    <section class="gas-card">
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 10px;">How a Gas Bill Is Worked Out</h2>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.7; margin: 0 0 12px;">
+        Your basic gas charge uses a simple formula:
+      </p>
+      <div class="disco-callout-box" style="font-family: 'JetBrains Mono', monospace; font-size: 14px;">
+        Estimated Gas Bill = (Units Used &times; Per-Unit Rate) + Fixed Charges
+      </div>
+      <h3 style="font-size: 17px; font-weight: 700; color: var(--text-main); margin: 16px 0 6px;">Where to Find Units and Rate on Your Gas Bill</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.7; margin: 0;">
+        Look at the billing details box on your SNGPL or SSGC paper bill. It prints the gas units (or MMBTU/HM3) you used for the month, the per-unit rate for your bill, and any fixed charges. Always read the rate from your own latest bill. Need to check your gas bill online? Visit our <a href="/sngpl-bill" style="color: var(--blue-primary); font-weight: 600;">SNGPL Bill</a> or <a href="/ssgc-bill" style="color: var(--blue-primary); font-weight: 600;">SSGC Bill</a> pages.
+      </p>
+    </section>
+
+    <section class="gas-card">
+      <h2 style="font-size: 22px; font-weight: 800; color: var(--text-main); margin: 0 0 16px;">Common Questions</h2>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">1. How is a gas bill calculated in Pakistan?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        Multiply the gas units used by the per-unit rate printed on your bill, then add fixed charges. Printed bills may also include taxes or other charges (estimate only).
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">2. Where can I find the gas units and rate on my gas bill?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        Both your gas units used and the per-unit rate are printed in the billing details section of your SNGPL or SSGC bill.
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">3. Why do I need to enter the rate from my own bill?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0 0 16px;">
+        Gas rates change by OGRA notification, so always check the rate printed on your latest bill and do not use an old rate.
+      </p>
+
+      <h3 style="font-size: 16px; font-weight: 700; color: var(--text-main); margin: 0 0 6px;">4. Are fixed charges required in this calculator?</h3>
+      <p style="font-size: 14.5px; color: var(--text-body); line-height: 1.65; margin: 0;">
+        No. Fixed charges are optional and default to 0, or you can enter the fixed charges printed on your bill.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-left">
+        <div class="footer-brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" style="width: 20px; height: 20px;">
+            <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="footer-brand-text">
+          <span class="footer-title" data-i18n="footerTitle">Check Bill Online</span>
+          <span class="footer-subtitle" data-i18n="footerSubtitle">All Pakistani DISCOs &amp; WAPDA</span>
+        </div>
+      </div>
+
+      <div class="footer-center">
+        <a href="/" class="footer-link">Home</a>
+        <span class="footer-divider">|</span>
+        <a href="/wapda-bill" class="footer-link">WAPDA Bill</a>
+        <span class="footer-divider">|</span>
+        <a href="/faq" class="footer-link">FAQ</a>
+        <span class="footer-divider">|</span>
+        <a href="/terms" class="footer-link">Terms &amp; Conditions</a>
+        <span class="footer-divider">|</span>
+        <a href="/privacy" class="footer-link">Privacy Policy</a>
+        <span class="footer-divider">|</span>
+        <a href="/about" class="footer-link">About Us</a>
+        <span class="footer-divider">|</span>
+        <a href="/contact" class="footer-link">Contact</a>
+      </div>
+
+      <div class="footer-right">
+        <span class="footer-serving-text">Made for a Better Pakistan 🇵🇰 💚</span>
+        <span class="footer-copy">&copy; 2026 Check Bill Online. All rights reserved.</span>
+      </div>
+
+      <div class="footer-disclaimer" style="width: 100%; text-align: center; font-size: 11px; color: var(--text-muted); border-top: 1px solid var(--border-light); padding-top: 12px; margin-top: 4px; line-height: 1.5;">
+        Disclaimer: Check Bill Online is an independent, unofficial tool. It is not affiliated with, endorsed by, or connected to PITC, WAPDA, or any DISCO (LESCO, FESCO, IESCO, MEPCO, GEPCO, PESCO, QESCO, SEPCO, HESCO).
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-notification" id="toastNotification">
+    <span id="toastMessage">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    function calculateGasBill(e) {
+      e.preventDefault();
+      var units = parseFloat(document.getElementById('gasUnits').value) || 0;
+      var rate = parseFloat(document.getElementById('gasRate').value) || 0;
+      var fixed = parseFloat(document.getElementById('gasFixed').value) || 0;
+      var gasCost = units * rate;
+      var total = gasCost + fixed;
+
+      document.getElementById('resGasCost').textContent = 'Rs ' + gasCost.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('resFixedCost').textContent = 'Rs ' + fixed.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('resTotalCost').textContent = 'Rs ' + total.toLocaleString('en-PK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('gasResultBox').style.display = 'block';
+      return false;
+    }
+  </script>
+  <script src="/app.js"></script>
+  <script src="/pwa.js" defer></script>
+</body>
+</html>

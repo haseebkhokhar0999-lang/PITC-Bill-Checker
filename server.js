@@ -395,6 +395,10 @@ app.get("/tools/solar-savings-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "solar-savings-calculator.html"));
 });
 
+app.get("/tools/gas-bill-calculator", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "tools", "gas-bill-calculator.html"));
+});
+
 // Dedicated Monthly Bill Check Pages
 const monthlyPages = [
   "january-bill-check",
