@@ -367,6 +367,10 @@ app.get("/how-to-file-electricity-complaint", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "how-to-file-electricity-complaint.html"));
 });
 
+app.get("/how-to-change-your-electricity-meter", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "how-to-change-your-electricity-meter.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
