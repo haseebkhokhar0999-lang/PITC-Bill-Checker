@@ -371,6 +371,10 @@ app.get("/how-to-change-your-electricity-meter", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "how-to-change-your-electricity-meter.html"));
 });
 
+app.get("/how-to-change-name-on-electricity-bill", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "how-to-change-name-on-electricity-bill.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
