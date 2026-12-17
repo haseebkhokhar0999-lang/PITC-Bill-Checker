@@ -399,6 +399,10 @@ app.get("/tools/gas-bill-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "gas-bill-calculator.html"));
 });
 
+app.get("/tools/energy-efficiency-audit", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "tools", "energy-efficiency-audit.html"));
+});
+
 // Dedicated Monthly Bill Check Pages
 const monthlyPages = [
   "january-bill-check",
