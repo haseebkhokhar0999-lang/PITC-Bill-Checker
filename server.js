@@ -383,6 +383,10 @@ app.get("/how-to-pay-electricity-bill-easypaisa", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "how-to-pay-electricity-bill-easypaisa.html"));
 });
 
+app.get("/how-to-pay-electricity-bill-bank-app", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "how-to-pay-electricity-bill-bank-app.html"));
+});
+
 app.get("/tools/appliance-consumption-calculator", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "tools", "appliance-consumption-calculator.html"));
 });
