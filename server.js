@@ -473,6 +473,7 @@ const blogPosts = [
   "december-2026-fca-83-paisa",
   "november-2026-fca-rs-2-37",
   "mepco-raast-payment",
+  "how-to-reduce-electricity-bill",
   "qesco-new-connection",
   "fesco-helpline-complaints",
   "sngpl-bill-payment-methods",
