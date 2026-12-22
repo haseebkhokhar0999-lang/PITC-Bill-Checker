@@ -474,6 +474,7 @@ const blogPosts = [
   "november-2026-fca-rs-2-37",
   "mepco-raast-payment",
   "how-to-reduce-electricity-bill",
+  "solar-net-metering-pakistan",
   "qesco-new-connection",
   "fesco-helpline-complaints",
   "sngpl-bill-payment-methods",
