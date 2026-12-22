@@ -475,6 +475,7 @@ const blogPosts = [
   "mepco-raast-payment",
   "how-to-reduce-electricity-bill",
   "solar-net-metering-pakistan",
+  "protected-vs-unprotected-tariff",
   "qesco-new-connection",
   "fesco-helpline-complaints",
   "sngpl-bill-payment-methods",
