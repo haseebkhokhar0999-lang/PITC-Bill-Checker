@@ -479,6 +479,7 @@ const blogPosts = [
   "how-to-apply-new-electricity-connection",
   "what-is-fpa-electricity-bill",
   "check-bill-without-reference-number",
+  "electricity-meter-stops-working",
   "qesco-new-connection",
   "fesco-helpline-complaints",
   "sngpl-bill-payment-methods",
