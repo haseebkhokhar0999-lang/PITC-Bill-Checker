@@ -4651,3 +4651,75 @@ body[data-theme="dark"] .install-app-btn:hover {
     display: none !important;
   }
 }
+
+/* Top Scrolling Info Ticker Bar */
+.top-ticker-bar {
+  width: 100%;
+  height: 36px;
+  line-height: 36px;
+  background: linear-gradient(90deg, #0a192f 0%, #c2410c 100%);
+  color: #ffffff;
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1001;
+  direction: ltr;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.top-ticker-track {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: topTickerScroll 38s linear infinite;
+}
+
+.top-ticker-bar:hover .top-ticker-track,
+.top-ticker-bar.is-paused .top-ticker-track {
+  animation-play-state: paused;
+}
+
+.top-ticker-group {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.top-ticker-item {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.top-ticker-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #fb923c;
+  margin: 0 14px;
+  flex-shrink: 0;
+}
+
+@keyframes topTickerScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .top-ticker-bar {
+    height: 32px;
+    line-height: 32px;
+  }
+
+  .top-ticker-item {
+    font-size: 12px;
+  }
+}

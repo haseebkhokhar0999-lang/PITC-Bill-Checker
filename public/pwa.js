@@ -112,4 +112,123 @@
   } else {
     initInstallButton();
   }
+
+  function initTopTickerBar() {
+    if (document.getElementById('topTickerBar') || !document.body) return;
+
+    function getGregorianDate(now) {
+      try {
+        return new Intl.DateTimeFormat('en-GB', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'Asia/Karachi'
+        }).format(now);
+      } catch (_) {
+        return now.toDateString();
+      }
+    }
+
+    function getHijriDate(now) {
+      try {
+        return new Intl.DateTimeFormat('en-u-ca-islamic', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric',
+          timeZone: 'Asia/Karachi'
+        }).format(now);
+      } catch (_) {
+        try {
+          return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric',
+            timeZone: 'Asia/Karachi'
+          }).format(now);
+        } catch (__) {
+          return '';
+        }
+      }
+    }
+
+    function getPakistanTime(now) {
+      try {
+        return new Intl.DateTimeFormat('en-US', {
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true,
+          timeZone: 'Asia/Karachi'
+        }).format(now) + ' PKT';
+      } catch (_) {
+        return now.toLocaleTimeString();
+      }
+    }
+
+    function buildGroup(isClone) {
+      const group = document.createElement('div');
+      group.className = 'top-ticker-group';
+      if (isClone) group.setAttribute('aria-hidden', 'true');
+
+      const now = new Date();
+      const hijri = getHijriDate(now);
+      const items = [
+        { cls: 'ticker-date', text: '📅 ' + getGregorianDate(now) },
+        { cls: 'ticker-hijri', text: '🌙 ' + (hijri || getGregorianDate(now)) },
+        { cls: 'ticker-clock', text: '🕒 ' + getPakistanTime(now) },
+        { cls: '', text: 'December 2026 to February 2027 bills: FCA Rs 2.86 + QTA Rs 1.19 per unit' },
+        { cls: '', text: 'Check your electricity, gas, PTCL and WASA bill online — free' },
+        { cls: '', text: 'Electricity complaint helpline: 118, SMS: 8118' },
+        { cls: '', text: 'Protected tariff: 200 units or less every month for 6 months' }
+      ];
+
+      items.forEach((item) => {
+        const span = document.createElement('span');
+        span.className = 'top-ticker-item' + (item.cls ? ' ' + item.cls : '');
+        span.textContent = item.text;
+        group.appendChild(span);
+
+        const dot = document.createElement('span');
+        dot.className = 'top-ticker-dot';
+        dot.setAttribute('aria-hidden', 'true');
+        group.appendChild(dot);
+      });
+
+      return group;
+    }
+
+    const bar = document.createElement('div');
+    bar.id = 'topTickerBar';
+    bar.className = 'top-ticker-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Live updates ticker');
+
+    const track = document.createElement('div');
+    track.className = 'top-ticker-track';
+    track.appendChild(buildGroup(false));
+    track.appendChild(buildGroup(true));
+    bar.appendChild(track);
+
+    bar.addEventListener('touchstart', () => bar.classList.add('is-paused'), { passive: true });
+    bar.addEventListener('touchend', () => bar.classList.remove('is-paused'), { passive: true });
+    bar.addEventListener('touchcancel', () => bar.classList.remove('is-paused'), { passive: true });
+
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    setInterval(() => {
+      const now = new Date();
+      const dateStr = '📅 ' + getGregorianDate(now);
+      const hijriStr = '🌙 ' + (getHijriDate(now) || getGregorianDate(now));
+      const clockStr = '🕒 ' + getPakistanTime(now);
+      bar.querySelectorAll('.ticker-date').forEach((el) => { el.textContent = dateStr; });
+      bar.querySelectorAll('.ticker-hijri').forEach((el) => { el.textContent = hijriStr; });
+      bar.querySelectorAll('.ticker-clock').forEach((el) => { el.textContent = clockStr; });
+    }, 1000);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initTopTickerBar);
+  } else {
+    initTopTickerBar();
+  }
 })();
