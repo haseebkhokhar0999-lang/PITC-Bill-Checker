@@ -24,8 +24,8 @@
   /* Typography */
   --text-main: #0f172a;
   --text-body: #475569;
-  --text-muted: #64748b;
-  --text-subtle: #94a3b8;
+  --text-muted: #526075;
+  --text-subtle: #57657a;
 
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, monospace;
@@ -272,7 +272,7 @@ body {
 }
 
 .lang-toggle-btn .lang-sep {
-  color: #cbd5e1;
+  color: #64748b;
   font-weight: 400;
   font-size: 11px;
 }
@@ -1204,7 +1204,7 @@ body[data-theme="dark"] .disco-logo-wrap {
 }
 
 .step-arrow {
-  color: #94a3b8;
+  color: #64748b;
   font-size: 16px;
   font-weight: 700;
 }
@@ -1280,7 +1280,7 @@ body[data-theme="dark"] .disco-logo-wrap {
 }
 
 .footer-divider {
-  color: #cbd5e1;
+  color: #64748b;
 }
 
 .footer-right {
@@ -2813,7 +2813,7 @@ body[data-theme="dark"] .bill-history-dual-table td {
 }
 
 .footer-divider {
-  color: #cbd5e1;
+  color: #64748b;
   font-size: 12px;
   user-select: none;
 }
