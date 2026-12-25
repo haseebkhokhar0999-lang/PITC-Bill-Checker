@@ -478,6 +478,7 @@ const blogPosts = [
   "protected-vs-unprotected-tariff",
   "how-to-apply-new-electricity-connection",
   "what-is-fpa-electricity-bill",
+  "check-bill-without-reference-number",
   "qesco-new-connection",
   "fesco-helpline-complaints",
   "sngpl-bill-payment-methods",
