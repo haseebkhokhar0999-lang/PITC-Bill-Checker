@@ -129,22 +129,46 @@
       }
     }
 
+    const HIJRI_MONTHS = [
+      'Muharram',
+      'Safar',
+      'Rabi al-Awwal',
+      'Rabi al-Thani',
+      'Jumada al-Awwal',
+      'Jumada al-Thani',
+      'Rajab',
+      'Shaban',
+      'Ramadan',
+      'Shawwal',
+      'Dhul-Qadah',
+      'Dhul-Hijjah'
+    ];
+
+    function formatHijriWithLocale(now, locale) {
+      const parts = new Intl.DateTimeFormat(locale, {
+        day: 'numeric',
+        month: 'numeric',
+        year: 'numeric',
+        timeZone: 'Asia/Karachi'
+      }).formatToParts(now);
+      let day = '';
+      let monthNum = 0;
+      let year = '';
+      for (let i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'day') day = String(parseInt(parts[i].value, 10));
+        else if (parts[i].type === 'month') monthNum = parseInt(parts[i].value, 10);
+        else if (parts[i].type === 'year') year = String(parseInt(parts[i].value, 10));
+      }
+      if (!day || !(monthNum >= 1 && monthNum <= 12) || !year) return '';
+      return HIJRI_MONTHS[monthNum - 1] + ' ' + day + ', ' + year + ' AH';
+    }
+
     function getHijriDate(now) {
       try {
-        return new Intl.DateTimeFormat('en-u-ca-islamic', {
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-          timeZone: 'Asia/Karachi'
-        }).format(now);
+        return formatHijriWithLocale(now, 'en-u-ca-islamic') || formatHijriWithLocale(now, 'en-u-ca-islamic-umalqura');
       } catch (_) {
         try {
-          return new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-            timeZone: 'Asia/Karachi'
-          }).format(now);
+          return formatHijriWithLocale(now, 'en-u-ca-islamic-umalqura');
         } catch (__) {
           return '';
         }
