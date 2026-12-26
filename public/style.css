@@ -4514,12 +4514,12 @@ body[data-theme="dark"] .wasa-icon-wrap { background: rgba(2, 132, 199, 0.12); b
   .search-bar-wrap input.search-input-field,
   .search-bar-wrap input[type="text"] {
     min-height: 44px !important;
-    font-size: 13px !important;
+    font-size: 16px !important;
     padding: 10px 12px !important;
   }
 
   .search-input-field::placeholder {
-    font-size: 12px !important;
+    font-size: 14px !important;
   }
 
   .search-ru-badge {
@@ -4717,9 +4717,206 @@ body[data-theme="dark"] .install-app-btn:hover {
   .top-ticker-bar {
     height: 32px;
     line-height: 32px;
+    max-width: 100vw;
   }
 
   .top-ticker-item {
     font-size: 12px;
+  }
+
+  /* 1. Zero horizontal overflow on page while preserving sticky header */
+  html,
+  body,
+  html[dir="rtl"],
+  body[data-lang="ur"] {
+    max-width: 100% !important;
+    overflow-x: clip !important;
+  }
+
+  main,
+  section,
+  article,
+  .container,
+  .hero-container,
+  .disco-articles-container,
+  .wapda-main,
+  .faq-content-container,
+  .blog-container,
+  .footer-container {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  img,
+  svg,
+  video,
+  canvas,
+  iframe {
+    max-width: 100% !important;
+  }
+
+  pre,
+  code,
+  .disco-callout-box {
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    word-break: break-word !important;
+  }
+
+  [style*="min-width: 600px"],
+  [style*="min-width: 580px"] {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Wrap long words and URLs without breaking ticker/nav */
+  main p,
+  main li,
+  main a,
+  main h1,
+  main h2,
+  main h3,
+  main h4,
+  .footer-disclaimer {
+    overflow-wrap: anywhere !important;
+    word-wrap: break-word !important;
+  }
+
+  /* 3. Smooth horizontal scroll for top nav pills */
+  .nav-links {
+    scroll-padding-inline: 12px !important;
+    padding: 6px 12px 4px !important;
+    scroll-snap-type: x proximity !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .nav-item,
+  .nav-link {
+    scroll-snap-align: start !important;
+  }
+
+  /* 5. Hero & company chips wrap cleanly */
+  .provider-pills-wrap,
+  .hero-provider-pills,
+  .pill-badge-wrap,
+  .about-quick-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    gap: 8px !important;
+  }
+
+  /* 6. Small tablet 2-column grids where cards fit */
+  .disco-cards-grid,
+  .other-bills-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
+
+  .disco-card,
+  .other-bill-card,
+  .disco-article-card,
+  .faq-item-card {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 7. Inputs >= 16px to prevent iOS auto-zoom, controls >= 44px */
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="search"],
+  select,
+  textarea,
+  .search-input-field,
+  .ru-inline-select {
+    font-size: 16px !important;
+    min-height: 44px !important;
+  }
+
+  /* 8. Main action buttons and CTA links >= 44px tall */
+  .btn-check-bill,
+  .btn-primary,
+  .btn-bill-action,
+  .btn-disco-action,
+  .btn-other-bill-action,
+  .btn-calc-banner,
+  .wapda-btn-primary,
+  .gas-btn,
+  .aud-btn,
+  .calc-btn,
+  button[type="submit"] {
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+  }
+
+  /* 10. Footer links & social links wrap cleanly and stay tappable */
+  .footer-center,
+  .footer-links,
+  .footer-social-links {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 6px 10px !important;
+    width: 100% !important;
+  }
+
+  .footer-social-links a {
+    min-height: 44px !important;
+    padding: 8px 10px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Stack all card & tool grids to 1 column on phones */
+  .disco-cards-grid,
+  .other-bills-grid,
+  .disco-other-grid,
+  .faq-grid-wrap,
+  .gas-form-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  h1,
+  .hero-title {
+    font-size: 24px !important;
+    line-height: 1.25 !important;
+  }
+
+  h2,
+  .disco-section-h2,
+  .other-bills-h2 {
+    font-size: 20px !important;
+    line-height: 1.3 !important;
+  }
+}
+
+@media (max-width: 360px) {
+  /* Header wraps cleanly on 320px-360px without overlapping or cutting off */
+  .nav-container {
+    padding: 0 8px !important;
+    gap: 6px !important;
+  }
+
+  .brand-title {
+    font-size: 12.5px !important;
+    max-width: 115px !important;
+  }
+
+  .nav-right {
+    flex-wrap: wrap !important;
+    justify-content: flex-end !important;
+    gap: 4px !important;
+    max-width: 100% !important;
   }
 }
