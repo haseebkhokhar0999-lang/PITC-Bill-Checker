@@ -291,6 +291,10 @@ app.get("/sngpl-bill", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "sngpl-bill.html"));
 });
 
+app.get("/ssgc-bill", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "ssgc-bill.html"));
+});
+
 app.get("/k-electric-bill", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "k-electric-bill.html"));
 });
