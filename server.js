@@ -303,6 +303,10 @@ app.get("/ptcl-bill", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "ptcl-bill.html"));
 });
 
+app.get("/jazz-postpaid-bill", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "jazz-postpaid-bill.html"));
+});
+
 app.get("/wasa-bill", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "wasa-bill.html"));
 });
