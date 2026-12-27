@@ -311,6 +311,10 @@ app.get("/zong-postpaid-bill", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "zong-postpaid-bill.html"));
 });
 
+app.get("/ufone-postpaid-bill", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "ufone-postpaid-bill.html"));
+});
+
 app.get("/wasa-bill", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "wasa-bill.html"));
 });
