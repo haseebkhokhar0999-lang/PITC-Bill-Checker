@@ -237,6 +237,7 @@
     bar.addEventListener('touchend', () => bar.classList.remove('is-paused'), { passive: true });
     bar.addEventListener('touchcancel', () => bar.classList.remove('is-paused'), { passive: true });
 
+    document.body.classList.add('has-top-ticker');
     document.body.insertBefore(bar, document.body.firstChild);
 
     setInterval(() => {
