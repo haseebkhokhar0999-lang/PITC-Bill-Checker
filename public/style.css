@@ -1006,7 +1006,7 @@ body[data-theme="dark"] .disco-logo-wrap {
   border-color: #fee2e2;
 }
 .btn-mepco:hover {
-  background: #ef4444;
+  background: #b91c1c;
   color: #ffffff;
 }
 
@@ -1016,7 +1016,7 @@ body[data-theme="dark"] .disco-logo-wrap {
   border-color: #dbeafe;
 }
 .btn-fesco:hover {
-  background: #3b82f6;
+  background: #1d4ed8;
   color: #ffffff;
 }
 
@@ -1026,7 +1026,7 @@ body[data-theme="dark"] .disco-logo-wrap {
   border-color: #cffafe;
 }
 .btn-iesco:hover {
-  background: #0891b2;
+  background: #0e7490;
   color: #ffffff;
 }
 
@@ -1036,17 +1036,17 @@ body[data-theme="dark"] .disco-logo-wrap {
   border-color: #fef3c7;
 }
 .btn-gepco:hover {
-  background: #d97706;
+  background: #b45309;
   color: #ffffff;
 }
 
 .btn-pesco {
   background: #fef2f2;
-  color: #dc2626;
+  color: #b91c1c;
   border-color: #fee2e2;
 }
 .btn-pesco:hover {
-  background: #dc2626;
+  background: #b91c1c;
   color: #ffffff;
 }
 
@@ -1066,7 +1066,7 @@ body[data-theme="dark"] .disco-logo-wrap {
   border-color: #dcfce7;
 }
 .btn-qesco:hover {
-  background: #16a34a;
+  background: #15803d;
   color: #ffffff;
 }
 
@@ -1076,7 +1076,7 @@ body[data-theme="dark"] .disco-logo-wrap {
   border-color: #ffedd5;
 }
 .btn-sepco:hover {
-  background: #ea580c;
+  background: #c2410c;
   color: #ffffff;
 }
 
@@ -2211,15 +2211,15 @@ body[data-theme="dark"] .bill-history-dual-table td {
 }
 
 .payment-status-banner.paid .status-banner-badge {
-  background: #10b981;
+  background: #047857;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+  box-shadow: 0 2px 8px rgba(4, 120, 87, 0.35);
 }
 
 .payment-status-banner.unpaid .status-banner-badge {
-  background: #f59e0b;
+  background: #b45309;
   color: #ffffff;
-  box-shadow: 0 2px 8px rgba(245, 158, 11, 0.35);
+  box-shadow: 0 2px 8px rgba(180, 83, 9, 0.35);
 }
 
 .status-banner-content {
@@ -2558,9 +2558,9 @@ body[data-theme="dark"] .bill-history-dual-table td {
 }
 
 .btn-bill-action.whatsapp {
-  background: #25d366;
+  background: #15803d;
   color: #ffffff;
-  border-color: #25d366;
+  border-color: #15803d;
 }
 
 .btn-bill-action.original-print {
