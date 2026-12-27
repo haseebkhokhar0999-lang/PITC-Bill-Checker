@@ -58,6 +58,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <link rel="preload" as="image" href="/assets/hero-illustration-exact.webp" type="image/webp">
   <link rel="stylesheet" href="/style.css">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0066ff">
@@ -249,11 +250,8 @@
       <!-- Right Column: 3D Illustration -->
       <div class="hero-right">
         <div class="hero-img-stage">
-          <img 
-            src="/assets/hero-illustration-exact.png" 
-            alt="SNGPL Helpline and Complaints Illustration" 
-            class="hero-illustration-img"
-          />
+          <img src="/assets/hero-illustration-exact.webp" width="470" height="242" fetchpriority="high" decoding="async" alt="SNGPL Helpline and Complaints Illustration" 
+            class="hero-illustration-img">
         </div>
       </div>
 
@@ -723,7 +721,7 @@
     <span id="toastMessage">Copied to clipboard!</span>
   </div>
 
-  <script src="/app.js"></script>
+  <script src="/app.js" defer></script>
   <script src="/pwa.js" defer></script>
 </body>
 </html>

@@ -58,6 +58,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+  <link rel="preload" as="image" href="/assets/hero-illustration-exact.webp" type="image/webp">
   <link rel="stylesheet" href="/style.css">
   <link rel="manifest" href="/manifest.json">
   <meta name="theme-color" content="#0066ff">
@@ -265,11 +266,8 @@
       <!-- Right Column: Illustration -->
       <div class="hero-right">
         <div class="hero-img-stage">
-          <img 
-            src="/assets/hero-illustration-exact.png" 
-            alt="December 2026 Electricity Bill Rs 2.86 FCA and Rs 1.19 QTA Approved" 
-            class="hero-illustration-img"
-          />
+          <img src="/assets/hero-illustration-exact.webp" width="470" height="242" fetchpriority="high" decoding="async" alt="December 2026 Electricity Bill Rs 2.86 FCA and Rs 1.19 QTA Approved" 
+            class="hero-illustration-img">
         </div>
       </div>
 
@@ -416,7 +414,7 @@
       <div class="disco-cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
         <a href="/blog/november-2026-fca-rs-2-37" class="disco-card card-lesco">
           <div class="disco-logo-wrap">
-            <img src="/assets/lesco_logo_exact.webp" alt="LESCO Logo" class="disco-logo-img" loading="lazy" decoding="async">
+            <img src="/assets/lesco_logo_exact.webp" width="48" height="48" loading="lazy" decoding="async" alt="LESCO Logo" class="disco-logo-img">
           </div>
           <h3 class="disco-title">November 2026 FCA</h3>
           <p class="disco-fullname">NEPRA Rs 2.37/Unit September Fuel Adjustment</p>
@@ -425,7 +423,7 @@
 
         <a href="/wapda-bill" class="disco-card card-mepco">
           <div class="disco-logo-wrap">
-            <img src="/assets/mepco_logo_exact.webp" alt="MEPCO Logo" class="disco-logo-img" loading="lazy" decoding="async">
+            <img src="/assets/mepco_logo_exact.webp" width="48" height="48" loading="lazy" decoding="async" alt="MEPCO Logo" class="disco-logo-img">
           </div>
           <h3 class="disco-title">WAPDA Bill Calculator</h3>
           <p class="disco-fullname">Check S.R.O. 279 Slab Rates &amp; Bill Breakdown</p>
@@ -434,7 +432,7 @@
 
         <a href="/bill-glossary" class="disco-card card-fesco">
           <div class="disco-logo-wrap">
-            <img src="/assets/fesco_logo_exact.webp" alt="FESCO Logo" class="disco-logo-img" loading="lazy" decoding="async">
+            <img src="/assets/fesco_logo_exact.webp" width="48" height="48" loading="lazy" decoding="async" alt="FESCO Logo" class="disco-logo-img">
           </div>
           <h3 class="disco-title">Bill Terms Glossary</h3>
           <p class="disco-fullname">What Is FCA, QTA, MDI &amp; FPA on Your Bill?</p>
@@ -506,7 +504,7 @@
     <span id="toastMessage">Copied to clipboard!</span>
   </div>
 
-  <script src="/app.js"></script>
+  <script src="/app.js" defer></script>
   <script src="/pwa.js" defer></script>
 </body>
 </html>
