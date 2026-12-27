@@ -5,9 +5,9 @@
 
 :root {
   /* Brand Core Colors */
-  --blue-primary: #0066ff;
-  --blue-primary-hover: #0052cc;
-  --blue-gradient: linear-gradient(135deg, #0066ff 0%, #1d72f2 100%);
+  --blue-primary: #005ce6;
+  --blue-primary-hover: #0047b3;
+  --blue-gradient: linear-gradient(135deg, #005ce6 0%, #1558d6 100%);
   --blue-light-bg: #eff6ff;
   --blue-border: #bae6fd;
   --blue-text: #0369a1;
@@ -3466,7 +3466,7 @@ body[data-theme="dark"] .pitc-fallback-btn:hover {
   width: 100%;
   padding: 20px 28px;
   border-radius: 18px;
-  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.52) 0%, rgba(15, 23, 42, 0.28) 62%, rgba(15, 23, 42, 0) 100%);
+  background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.72) 70%, rgba(15, 23, 42, 0.45) 100%);
 }
 
 .home-hero-section .hero-title {
@@ -3503,7 +3503,7 @@ body[data-theme="dark"] .pitc-fallback-btn:hover {
 }
 
 .home-hero-section .popular-label {
-  color: rgba(226, 232, 240, 0.9);
+  color: #f1f5f9;
   font-size: 13.5px;
   font-weight: 600;
   text-transform: uppercase;
